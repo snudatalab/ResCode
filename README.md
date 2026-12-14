@@ -28,6 +28,27 @@ Install required packages:
 pip install -r requirements.txt
 ```
 
+## Datasets
+
+All datasets used in the paper are publicly available.
+The calibration corpora are downloaded and formatted by `scripts/RESCODE/prepare_calib_datasets.py`
+(see [Setup](#setup)), and the evaluation benchmarks are downloaded automatically by `lm-evaluation-harness`.
+
+| Dataset | Role | Usage | Download |
+|---------|------|-------|----------|
+| DCLM-Baseline | Calibration (default) | 2,400 (Qwen1.5-MoE) / 2,080 (Mixtral) sequences of 2,048 tokens | [mlfoundations/dclm-baseline-1.0-parquet](https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0-parquet) |
+| C4 | Calibration (Sec. 5.5) | Same number of sequences as DCLM | [allenai/c4](https://huggingface.co/datasets/allenai/c4) (`en`, shard `c4-train.00000-of-01024`) |
+| SlimPajama | Calibration (Sec. 5.5) | Same number of sequences as DCLM | [DKYoon/SlimPajama-6B](https://huggingface.co/datasets/DKYoon/SlimPajama-6B) (open 6B-token sample of SlimPajama-627B) |
+| English Wikipedia | Calibration (Sec. 5.5) | Same number of sequences as DCLM | [wikimedia/wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia) (`20231101.en`) |
+| GitHub code ("StarCoder" in the paper) | Calibration (Sec. 5.5) | Same number of sequences as DCLM | [codeparrot/github-code-clean](https://huggingface.co/datasets/codeparrot/github-code-clean) (open alternative to the gated StarCoderData) |
+| ARC-Challenge, ARC-Easy | Evaluation | Zero-shot accuracy, test split | [allenai/ai2_arc](https://huggingface.co/datasets/allenai/ai2_arc) |
+| BoolQ | Evaluation | Zero-shot accuracy, validation split | [aps/super_glue](https://huggingface.co/datasets/aps/super_glue) (`boolq`) |
+| HellaSwag | Evaluation | Zero-shot accuracy, validation split | [Rowan/hellaswag](https://huggingface.co/datasets/Rowan/hellaswag) |
+| MMLU | Evaluation | Zero-shot accuracy, test split | [cais/mmlu](https://huggingface.co/datasets/cais/mmlu) |
+| OpenBookQA | Evaluation | Zero-shot accuracy, test split | [allenai/openbookqa](https://huggingface.co/datasets/allenai/openbookqa) |
+| RTE | Evaluation | Zero-shot accuracy, validation split | [nyu-mll/glue](https://huggingface.co/datasets/nyu-mll/glue) (`rte`) |
+| WinoGrande | Evaluation | Zero-shot accuracy, validation split | [allenai/winogrande](https://huggingface.co/datasets/allenai/winogrande) (`winogrande_xl`) |
+
 ## Setup
 
 Download the pretrained SMoE models from HuggingFace (loaded automatically on first run):
